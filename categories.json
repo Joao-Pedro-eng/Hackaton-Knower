@@ -1,0 +1,371 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "id": "cctv_camera",
+      "label_pt": "Câmera CCTV",
+      "label_en": "CCTV / security camera",
+      "aliases": [
+        "camera",
+        "cameras",
+        "câmera",
+        "câmeras",
+        "cctv",
+        "cftv",
+        "fixed camera",
+        "fixed-camera",
+        "dome camera",
+        "dome-camera",
+        "security camera",
+        "surveillance camera",
+        "video surveillance camera",
+        "network camera",
+        "ip camera",
+        "video camera",
+        "ptz camera",
+        "thermal camera",
+        "infrared camera",
+        "camera ip de cor fixa",
+        "camera ip de cor dome",
+        "DH-IPC-HFW2241T-AS",
+        "DH-IPC-HDBW2241R-ZAS",
+        "TCO_CMD_FIXED-CAMERA_OUTDOOR",
+        "TCO_CMD_FIXED-CAMERA_INDOOR",
+        "TCO_CMD_DOME-CAMERA_1080p"
+      ],
+      "ifc_classes": [
+        "IFCBUILDINGELEMENTPROXY",
+        "IFCSENSOR",
+        "IFCFLOWTERMINAL"
+      ],
+      "exclude_terms": [
+        "campo de visao",
+        "field of view",
+        "camera coverage",
+        "cobertura das cameras"
+      ]
+    },
+    {
+      "id": "pa_speaker",
+      "label_pt": "Alto-falante",
+      "label_en": "Loudspeaker",
+      "aliases": [
+        "alto-falante",
+        "alto falante",
+        "alto-falante de teto",
+        "alto-falante de corneta",
+        "speaker",
+        "loudspeaker",
+        "ceiling speaker",
+        "horn speaker",
+        "public address speaker",
+        "pa speaker",
+        "LHM-0606",
+        "BHY-720A"
+      ],
+      "ifc_classes": [
+        "IFCBUILDINGELEMENTPROXY",
+        "IFCFLOWTERMINAL",
+        "IFCAUDIOVISUALAPPLIANCE"
+      ],
+      "exclude_terms": []
+    },
+    {
+      "id": "pa_noise_transducer",
+      "label_pt": "Transdutor de ruído",
+      "label_en": "Noise transducer",
+      "aliases": [
+        "transdutor de ruido",
+        "transdutor de áudio",
+        "noise transducer",
+        "sound transducer",
+        "PA Noise Transducer",
+        "BHP-ND-103"
+      ],
+      "ifc_classes": [
+        "IFCBUILDINGELEMENTPROXY",
+        "IFCSENSOR"
+      ],
+      "exclude_terms": []
+    },
+    {
+      "id": "passenger_information_display",
+      "label_pt": "Tela de informação ao passageiro",
+      "label_en": "Passenger information display",
+      "aliases": [
+        "tela de informacao ao passageiro",
+        "painel de informacao ao passageiro",
+        "passenger information display",
+        "passenger information screen",
+        "double-sided LCD TV",
+        "communication equipment",
+        "PIS",
+        "BH55P55G",
+        "BH55P65G"
+      ],
+      "ifc_classes": [
+        "IFCBUILDINGELEMENTPROXY",
+        "IFCDISPLAYDEVICE",
+        "IFCAUDIOVISUALAPPLIANCE"
+      ],
+      "exclude_terms": []
+    },
+    {
+      "id": "access_control_reader",
+      "label_pt": "Leitor de acesso",
+      "label_en": "Access control reader",
+      "aliases": [
+        "leitor biometrico",
+        "leitor de acesso",
+        "leitor de cartao",
+        "biometric reader",
+        "access reader",
+        "card reader",
+        "access control reader",
+        "AX-BRO2"
+      ],
+      "ifc_classes": [
+        "IFCBUILDINGELEMENTPROXY",
+        "IFCFLOWTERMINAL",
+        "IFCELECTRICAPPLIANCE"
+      ],
+      "exclude_terms": []
+    },
+    {
+      "id": "access_control_button",
+      "label_pt": "Botão de acesso ou liberação de porta",
+      "label_en": "Door access or release button",
+      "aliases": [
+        "botao de abertura de porta",
+        "botao de liberacao de emergencia",
+        "botao de liberacao de porta",
+        "door opening button",
+        "door release button",
+        "emergency door release button",
+        "exit button",
+        "request to exit button",
+        "KF102",
+        "AX-EB51"
+      ],
+      "ifc_classes": [
+        "IFCBUILDINGELEMENTPROXY",
+        "IFCFLOWTERMINAL",
+        "IFCELECTRICAPPLIANCE"
+      ],
+      "exclude_terms": []
+    },
+    {
+      "id": "electromagnetic_lock",
+      "label_pt": "Fechadura eletromagnética",
+      "label_en": "Electromagnetic lock",
+      "aliases": [
+        "fechadura eletromagnetica",
+        "fechadura magnetica",
+        "electromagnetic lock",
+        "magnetic lock",
+        "maglock",
+        "AX-ML71"
+      ],
+      "ifc_classes": [
+        "IFCBUILDINGELEMENTPROXY",
+        "IFCLOCK",
+        "IFCFLOWTERMINAL"
+      ],
+      "exclude_terms": []
+    },
+    {
+      "id": "access_controller",
+      "label_pt": "Controlador de acesso",
+      "label_en": "Access controller",
+      "aliases": [
+        "controlador de acesso",
+        "controlador de nivel local",
+        "access controller",
+        "door controller",
+        "local controller",
+        "RC-2-I"
+      ],
+      "ifc_classes": [
+        "IFCBUILDINGELEMENTPROXY",
+        "IFCELECTRICAPPLIANCE",
+        "IFCFLOWTERMINAL"
+      ],
+      "exclude_terms": []
+    },
+    {
+      "id": "turnstile",
+      "label_pt": "Catraca",
+      "label_en": "Turnstile",
+      "aliases": [
+        "catraca",
+        "catracas",
+        "turnstile",
+        "turnstiles",
+        "flap turnstile",
+        "tripod turnstile",
+        "FLAP PCD",
+        "TIM&7"
+      ],
+      "ifc_classes": [
+        "IFCBUILDINGELEMENTPROXY",
+        "IFCFLOWTERMINAL"
+      ],
+      "exclude_terms": []
+    },
+    {
+      "id": "wifi_access_point",
+      "label_pt": "Ponto de acesso Wi-Fi",
+      "label_en": "Wi-Fi access point",
+      "aliases": [
+        "ponto de acesso wifi",
+        "ponto de acesso wi-fi",
+        "wifi access point",
+        "wi-fi access point",
+        "wireless access point",
+        "wireless AP",
+        "access point",
+        "H3C WA7320XE"
+      ],
+      "ifc_classes": [
+        "IFCFLOWTERMINAL",
+        "IFCELECTRICAPPLIANCE",
+        "IFCBUILDINGELEMENTPROXY"
+      ],
+      "exclude_terms": []
+    },
+    {
+      "id": "intercom",
+      "label_pt": "Interfone",
+      "label_en": "Intercom",
+      "aliases": [
+        "interfone",
+        "interfones",
+        "intercom",
+        "intercom system",
+        "intercom station",
+        "totem com interfone",
+        "TEL_INTERFONE",
+        "I2"
+      ],
+      "ifc_classes": [
+        "IFCFLOWTERMINAL",
+        "IFCELECTRICAPPLIANCE",
+        "IFCBUILDINGELEMENTPROXY"
+      ],
+      "exclude_terms": []
+    },
+    {
+      "id": "ip_telephone",
+      "label_pt": "Telefone IP",
+      "label_en": "IP telephone",
+      "aliases": [
+        "telefone",
+        "telefone IP",
+        "telefone de mesa",
+        "ip telephone",
+        "basic IP telephone",
+        "desktop IP phone",
+        "IP phone",
+        "8008G"
+      ],
+      "ifc_classes": [
+        "IFCFLOWTERMINAL",
+        "IFCELECTRICAPPLIANCE"
+      ],
+      "exclude_terms": []
+    },
+    {
+      "id": "equipment_cabinet",
+      "label_pt": "Gabinete ou rack",
+      "label_en": "Equipment cabinet or rack",
+      "aliases": [
+        "gabinete",
+        "rack",
+        "equipment cabinet",
+        "equipment rack",
+        "cabinet",
+        "600x800x600",
+        "600x800x2200",
+        "600x1100x2200"
+      ],
+      "ifc_classes": [
+        "IFCBUILDINGELEMENTPROXY",
+        "IFCFURNISHINGELEMENT"
+      ],
+      "exclude_terms": []
+    },
+    {
+      "id": "power_distribution_cabinet",
+      "label_pt": "Gabinete de distribuição de energia",
+      "label_en": "Power distribution cabinet",
+      "aliases": [
+        "gabinete de distribuicao de energia",
+        "quadro de distribuicao",
+        "power distribution cabinet",
+        "power distribution cabinet feeder",
+        "feeder cabinet",
+        "DPJ-380"
+      ],
+      "ifc_classes": [
+        "IFCBUILDINGELEMENTPROXY",
+        "IFCELECTRICDISTRIBUTIONBOARD"
+      ],
+      "exclude_terms": []
+    },
+    {
+      "id": "battery_rack",
+      "label_pt": "Rack de baterias",
+      "label_en": "Battery rack",
+      "aliases": [
+        "rack de baterias",
+        "battery rack",
+        "battery cabinet"
+      ],
+      "ifc_classes": [
+        "IFCBUILDINGELEMENTPROXY",
+        "IFCFURNISHINGELEMENT"
+      ],
+      "exclude_terms": []
+    },
+    {
+      "id": "ups",
+      "label_pt": "UPS ou nobreak",
+      "label_en": "UPS",
+      "aliases": [
+        "nobreak",
+        "ups",
+        "uninterruptible power supply",
+        "ups host",
+        "FR-UK3380-GEL"
+      ],
+      "ifc_classes": [
+        "IFCBUILDINGELEMENTPROXY",
+        "IFCELECTRICAPPLIANCE"
+      ],
+      "exclude_terms": []
+    },
+    {
+      "id": "clock_display",
+      "label_pt": "Relógio ou mostrador",
+      "label_en": "Clock or display",
+      "aliases": [
+        "relogio",
+        "relogio de visao unica",
+        "relogio de visao dupla",
+        "relogio de calendario",
+        "clock",
+        "single-sided clock",
+        "double-sided clock",
+        "calendar clock",
+        "YZD314-SR",
+        "YZD308",
+        "YZD514-DR"
+      ],
+      "ifc_classes": [
+        "IFCBUILDINGELEMENTPROXY",
+        "IFCDISPLAYDEVICE"
+      ],
+      "exclude_terms": []
+    }
+  ]
+}
