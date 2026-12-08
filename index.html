@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Knower</title>
+
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      background: #0b1020;
+      color: #eef2ff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 28px;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(ellipse at 15% 10%, #26376a 0, transparent 38%),
+        radial-gradient(ellipse at 90% 90%, #183c42 0, transparent 35%),
+        #0b1020;
+    }
+
+    .app {
+      width: min(100%, 980px);
+      height: min(850px, calc(100vh - 56px));
+      min-height: 580px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid #293451;
+      border-radius: 22px;
+      background: rgba(15, 22, 42, .94);
+      box-shadow: 0 28px 90px #0008;
+    }
+
+    header {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 22px;
+      border-bottom: 1px solid #26304a;
+      background: #11182b;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+
+    .logo {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      border-radius: 13px;
+      color: white;
+      font-weight: 750;
+      background: linear-gradient(135deg, #8b7cff, #4ca9c7);
+    }
+
+    h1 { margin: 0; font-size: 17px; letter-spacing: .2px; }
+    .subtitle { margin-top: 4px; color: #9ba8c5; font-size: 12px; }
+
+    .status {
+      border: 1px solid #45516b;
+      border-radius: 999px;
+      padding: 8px 11px;
+      color: #c7d2e9;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    main {
+      flex: 1;
+      overflow-y: auto;
+      padding: 28px clamp(16px, 5vw, 56px);
+    }
+
+    .welcome { max-width: 660px; margin: 38px auto 28px; text-align: center; }
+    .welcome h2 { margin: 0 0 10px; font-size: clamp(25px, 4vw, 34px); }
+    .welcome p { margin: 0; color: #aab5cc; line-height: 1.6; }
+
+    .suggestions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 22px;
+    }
+
+    .suggestions button {
+      border: 1px solid #35415f;
+      border-radius: 999px;
+      padding: 9px 13px;
+      color: #dce5fb;
+      background: #171f35;
+      cursor: pointer;
+    }
+
+    .suggestions button:hover { border-color: #8b7cff; }
+
+    #messages { max-width: 720px; margin: 0 auto; }
+
+    .message {
+      width: fit-content;
+      max-width: min(86%, 620px);
+      margin: 14px 0;
+      padding: 13px 16px;
+      border: 1px solid #303c58;
+      border-radius: 16px;
+      color: #edf1fb;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      background: #171f35;
+    }
+
+    .message.user {
+      margin-left: auto;
+      border-color: #5b55a7;
+      background: #373261;
+    }
+
+    .composer-area {
+      padding: 16px clamp(14px, 4vw, 42px) 20px;
+      border-top: 1px solid #26304a;
+      background: #11182b;
+    }
+
+    form {
+      max-width: 760px;
+      display: flex;
+      align-items: flex-end;
+      gap: 12px;
+      margin: 0 auto;
+      padding: 10px;
+      border: 1px solid #3a4664;
+      border-radius: 17px;
+      background: #0e1527;
+    }
+
+    textarea {
+      flex: 1;
+      min-height: 46px;
+      max-height: 140px;
+      resize: vertical;
+      border: 0;
+      outline: 0;
+      padding: 12px 10px;
+      color: #f4f6ff;
+      background: transparent;
+      font: inherit;
+    }
+
+    textarea::placeholder { color: #8692ad; }
+
+    .send {
+      min-width: 92px;
+      border: 0;
+      border-radius: 12px;
+      padding: 12px 16px;
+      color: white;
+      font: inherit;
+      font-weight: 650;
+      background: linear-gradient(135deg, #7668e8, #4e8fae);
+      cursor: pointer;
+    }
+
+    .send:disabled { opacity: .55; cursor: wait; }
+
+    .note {
+      max-width: 760px;
+      margin: 9px auto 0;
+      color: #8995b0;
+      font-size: 11px;
+      text-align: center;
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 0; }
+      .app { width: 100%; height: 100vh; min-height: 0; border-radius: 0; }
+      header { padding: 13px 15px; }
+      .status { max-width: 145px; white-space: normal; text-align: center; }
+      main { padding: 18px 14px; }
+      .welcome { margin-top: 24px; }
+      .send { min-width: 72px; padding-inline: 12px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true">K</div>
+        <div>
+          <h1>Knower</h1>
+          <div class="subtitle">Seu espaço de consulta</div>
+        </div>
+      </div>
+      <div class="status" id="status">Servidor local pendente</div>
+    </header>
+
+    <main id="main">
+      <section class="welcome" id="welcome">
+        <h2>O que você quer saber?</h2>
+        <p>Digite uma pergunta abaixo para começar. O histórico e a conexão com o Knower serão adicionados nas próximas etapas.</p>
+        <div class="suggestions">
+          <button type="button" data-prompt="Como está o clima hoje?">Perguntar sobre o clima</button>
+          <button type="button" data-prompt="Me ajude a organizar minhas ideias.">Organizar ideias</button>
+        </div>
+      </section>
+
+      <div id="messages" aria-live="polite"></div>
+    </main>
+
+    <div class="composer-area">
+      <form id="form">
+        <textarea id="question" placeholder="Escreva sua pergunta..." required></textarea>
+        <button class="send" id="send" type="submit">Enviar</button>
+      </form>
+      <div class="note">A conexão com o Knower ainda precisa ser configurada no servidor local.</div>
+    </div>
+  </div>
+
+  <script>
+    const form = document.querySelector('#form');
+    const question = document.querySelector('#question');
+    const send = document.querySelector('#send');
+    const messages = document.querySelector('#messages');
+    const welcome = document.querySelector('#welcome');
+    const status = document.querySelector('#status');
+
+    function addMessage(kind, text) {
+      const item = document.createElement('div');
+      item.className = `message ${kind}`;
+      item.textContent = text;
+      messages.appendChild(item);
+      document.querySelector('#main').scrollTop =
+        document.querySelector('#main').scrollHeight;
+      return item;
+    }
+
+    document.querySelectorAll('[data-prompt]').forEach(button => {
+      button.addEventListener('click', () => {
+        question.value = button.dataset.prompt;
+        question.focus();
+      });
+    });
+
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      const text = question.value.trim();
+      if (!text) return;
+
+      welcome.hidden = true;
+      addMessage('user', text);
+      question.value = '';
+      send.disabled = true;
+      status.textContent = 'Enviando...';
+
+      try {
+        const response = await fetch('/api/ask', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: text })
+        });
+
+        const data = await response.json();
+        if (!response.ok) {
+          throw new Error(data.error || `Erro ${response.status}`);
+        }
+
+        addMessage('assistant', data.answer || data.reply || 'Resposta recebida.');
+        status.textContent = 'Conectado';
+      } catch (error) {
+        addMessage(
+          'assistant',
+          'A interface visual está pronta, mas ainda falta ligar o servidor local ao Knower. Esse será o próximo passo.'
+        );
+        status.textContent = 'Servidor local pendente';
+        console.error(error);
+      } finally {
+        send.disabled = false;
+        question.focus();
+      }
+    });
+
+    question.addEventListener('keydown', event => {
+      if (event.key === 'Enter' && !event.shiftKey) {
+        event.preventDefault();
+        form.requestSubmit();
+      }
+    });
+  </script>
+</body>
+</html>
