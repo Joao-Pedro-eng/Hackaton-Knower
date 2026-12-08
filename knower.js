@@ -1,11 +1,12 @@
 const { chromium } = require('playwright');
 
-const KNOWER_URL = 'https://knowerdocs.systra.info/chat/1096047a-3653-491a-b448-e8e2cf378b0a';
+const KNOWER_URL = 'COLE_AQUI_A_URL_REAL_DO_KNOWER';
 const PROFILE_DIR = './perfil-knower';
 
 let context;
 let page;
 let starting;
+let requestQueue = Promise.resolve();
 
 async function startKnower() {
   if (page && !page.isClosed()) return page;
@@ -31,21 +32,58 @@ async function startKnower() {
   }
 }
 
-async function askKnower(message) {
+async function sendQuestion(message) {
+  const knowerPage = await startKnower();
+  const textBox = knowerPage.getByRole('textbox').last();
+
+  await textBox.waitFor({ state: 'visible', timeout: 15000 });
+  await textBox.fill(message);
+  await textBox.press('Enter');
+
+  const body = knowerPage.locator('body');
+  const deadline = Date.now() + 90000;
+  let previousTail = '';
+  let stableSince = 0;
+
+  while (Date.now() < deadline) {
+    const pageText = await body.innerText();
+    const questionPosition = pageText.lastIndexOf(message);
+
+    if (questionPosition !== -1) {
+      const answerText = pageText
+        .slice(questionPosition + message.length)
+        .trim();
+
+      if (answerText && answerText === previousTail) {
+        if (Date.now() - stableSince >= 2500) {
+          return { message, answer: answerText };
+        }
+      } else if (answerText) {
+        previousTail = answerText;
+        stableSince = Date.now();
+      }
+    }
+
+    await knowerPage.waitForTimeout(500);
+  }
+
+  throw new Error(
+    'Não consegui detectar a resposta do Knower em 90 segundos.'
+  );
+}
+
+function askKnower(message) {
   const text = String(message || '').trim();
 
   if (!text) {
-    throw new Error('A pergunta está vazia.');
+    return Promise.reject(new Error('A pergunta está vazia.'));
   }
 
-  const knowerPage = await startKnower();
-  const caixa = knowerPage.getByRole('textbox').last();
+  // Evita enviar duas perguntas ao mesmo tempo.
+  const task = requestQueue.then(() => sendQuestion(text));
+  requestQueue = task.catch(() => {});
 
-  await caixa.waitFor({ state: 'visible', timeout: 15000 });
-  await caixa.fill(text);
-  await caixa.press('Enter');
-
-  return { sent: true, message: text };
+  return task;
 }
 
 async function closeKnower() {
@@ -58,10 +96,9 @@ async function closeKnower() {
 
 module.exports = { startKnower, askKnower, closeKnower };
 
-// Executar "node knower.js" abre o Knower para teste.
 if (require.main === module) {
-  startKnower().catch(erro => {
-    console.error('Não foi possível abrir o Knower:', erro.message);
+  startKnower().catch(error => {
+    console.error('Não foi possível abrir o Knower:', error.message);
     process.exitCode = 1;
   });
 }
