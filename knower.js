@@ -1,41 +1,67 @@
 const { chromium } = require('playwright');
-const readline = require('node:readline/promises');
-const { stdin: input, stdout: output } = require('node:process');
 
-(async () => {
-  const terminal = readline.createInterface({ input, output });
-  let context;
+const KNOWER_URL = 'https://knowerdocs.systra.info/chat/1096047a-3653-491a-b448-e8e2cf378b0a';
+const PROFILE_DIR = './perfil-knower';
 
-  try {
-    context = await chromium.launchPersistentContext('./perfil-knower', {
+let context;
+let page;
+let starting;
+
+async function startKnower() {
+  if (page && !page.isClosed()) return page;
+  if (starting) return starting;
+
+  starting = (async () => {
+    context = await chromium.launchPersistentContext(PROFILE_DIR, {
       channel: 'msedge',
       headless: false
     });
 
-    const page = context.pages()[0] || await context.newPage();
+    page = context.pages()[0] || await context.newPage();
+    await page.goto(KNOWER_URL);
 
-    // Troque pela mesma URL do Knower que você já usou.
-    await page.goto('COLE_AQUI_A_URL_DO_KNOWER');
+    console.log('Knower aberto no Edge. Faça login, se necessário.');
+    return page;
+  })();
 
-    await terminal.question(
-      'Se precisar, faça login no Edge. Quando o chat estiver pronto, volte aqui e pressione Enter...'
-    );
-
-    // Usa a última caixa de texto encontrada na página.
-    const caixa = page.getByRole('textbox').last();
-    await caixa.waitFor({ state: 'visible', timeout: 15000 });
-    await caixa.fill('Como está o clima hoje?');
-    await caixa.press('Enter');
-
-    await terminal.question(
-      'Pergunta enviada. Veja a resposta no Edge; pressione Enter aqui para fechar...'
-    );
-
-    await context.close();
-  } catch (erro) {
-    console.error('Ocorreu um erro:', erro.message);
-    if (context) await context.close();
+  try {
+    return await starting;
   } finally {
-    terminal.close();
+    starting = null;
   }
-})();
+}
+
+async function askKnower(message) {
+  const text = String(message || '').trim();
+
+  if (!text) {
+    throw new Error('A pergunta está vazia.');
+  }
+
+  const knowerPage = await startKnower();
+  const caixa = knowerPage.getByRole('textbox').last();
+
+  await caixa.waitFor({ state: 'visible', timeout: 15000 });
+  await caixa.fill(text);
+  await caixa.press('Enter');
+
+  return { sent: true, message: text };
+}
+
+async function closeKnower() {
+  if (context) {
+    await context.close();
+    context = null;
+    page = null;
+  }
+}
+
+module.exports = { startKnower, askKnower, closeKnower };
+
+// Executar "node knower.js" abre o Knower para teste.
+if (require.main === module) {
+  startKnower().catch(erro => {
+    console.error('Não foi possível abrir o Knower:', erro.message);
+    process.exitCode = 1;
+  });
+}
